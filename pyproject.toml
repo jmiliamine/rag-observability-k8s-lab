@@ -13,8 +13,10 @@ authors = [{ name = "Amine Jmili", email = "93337867+jmiliamine@users.noreply.gi
 keywords = ["rag", "langgraph", "opentelemetry", "genai", "observability", "grafana", "kubernetes", "k3d"]
 requires-python = ">=3.14"
 dependencies = [
-  "langgraph~=1.2",
-  "langchain-core~=1.6",
+  # Floors on these three: the first releases whose own requirements no longer pull in orjson,
+  # which has unpatched advisories (GHSA-x24x-6cph-g679 and three others, December 2026).
+  "langgraph>=1.3.6,<2",
+  "langchain-core>=1.9.7,<2",
   "langchain-ollama~=1.1",
   "langchain-text-splitters~=1.1",
   "numpy>=2.1",
@@ -27,7 +29,7 @@ dependencies = [
   "psycopg[binary]>=3.2",
   "psycopg-pool>=3.2",
   "pgvector>=0.4",
-  "langgraph-checkpoint-postgres~=3.1",
+  "langgraph-checkpoint-postgres>=3.3,<4",
 ]
 
 [dependency-groups]
